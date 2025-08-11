@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snehal Pattewar – Portfolio</title>
+  <style>
+    /* Global Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaff;
+      color: #554972;
+      line-height: 1.7;
+      padding-top: 70px; /* offset for fixed nav */
+    }
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #e7d5f8;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.3em;
+      color: #4a2c5a;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #554972;
+      font-size: 0.95em;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #a46ab6;
+    }
+    /* Section Styles */
+    section {
+      padding: 100px 20px 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    section h2 {
+      font-size: 1.6em;
+      color: #70388b;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #70388b;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    /* Hero Section */
+    #home .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+    }
+    #home .hero img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e7d5f8;
+    }
+    #home .hero h1 {
+      font-size: 2em;
+      color: #4a2c5a;
+      font-weight: 700;
+    }
+    #home .hero p {
+      font-size: 1em;
+      max-width: 700px;
+      color: #5e4b74;
+    }
+    #home .about {
+      margin-top: 40px;
+      font-size: 0.95em;
+      color: #5e4b74;
+    }
+    /* Experience Section */
+    #experience ul {
+      list-style: disc;
+      margin-left: 20px;
+    }
+    #experience li {
+      margin-bottom: 10px;
+    }
+    /* Projects Grid */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    #projects .project {
+      border-radius: 12px;
+      padding: 20px;
+      color: #554972;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.25s, box-shadow 0.25s;
+      background: linear-gradient(to bottom right, #fdeef6, #e8d6ef);
+    }
+    #projects .project:nth-child(4),
+    #projects .project:nth-child(5) {
+      background: linear-gradient(to bottom right, #f4f6fd, #e6e8fb);
+    }
+    #projects .project:nth-child(7),
+    #projects .project:nth-child(8),
+    #projects .project:nth-child(9) {
+      background: linear-gradient(to bottom right, #fef4e9, #fddde5);
+    }
+    #projects .project:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    #projects .project img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    #projects .project h4 {
+      margin-bottom: 10px;
+      font-size: 1.15em;
+      color: #4a2c5a;
+      font-weight: 600;
+    }
+    #projects .project p {
+      font-size: 0.92em;
+      color: #5e4b74;
+      line-height: 1.55;
+    }
+    #projects .project a {
+      display: inline-block;
+      margin-top: 6px;
+      color: #70388b;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    #projects .project a:hover {
+      text-decoration: underline;
+      color: #4a2c5a;
+    }
+    /* Case Study Sections */
+    .case-study {
+      background: #fefafc;
+      padding: 80px 20px;
+      border-top: 1px solid #e7d5f8;
+    }
+    .case-study h3 {
+      font-size: 1.5em;
+      color: #70388b;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #70388b;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .case-study p {
+      margin-bottom: 20px;
+      font-size: 0.95em;
+      color: #5e4b74;
+    }
+    /* Footer */
+    footer {
+      background-color: #e7d5f8;
+      color: #554972;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85em;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Snehal Pattewar</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+  <!-- Home Section -->
+  <section id="home">
+    <div class="hero">
+      <img src="5Ba2BFYE6yGxSp1e8N7A52" alt="Profile photo">
+      <h1>Snehal Pattewar</h1>
+      <p>Business Analyst with 5+ years of experience delivering data‑driven solutions across finance, retail and technology sectors. Passionate about transforming complex problems into actionable insights.</p>
+    </div>
+    <div class="about">
+      <p>I specialise in end‑to‑end analytics projects, from gathering requirements and designing dashboards to training teams and driving adoption. My work has helped organisations modernise processes, improve decision‑making and achieve measurable results. I am now seeking opportunities at leading consultancies where I can contribute strategic insights and innovation.</p>
+    </div>
+  </section>
+  <!-- Experience Section -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <h3>Senior Business Analyst / Team Lead – Nvidia Graphics (Apr 2024 – Present)</h3>
+    <ul>
+      <li>Promoted to Quality Analyst in 3 months, managed a team of 50 to streamline image analytics processes.</li>
+      <li>Implemented dashboards reducing rework by 15 % and analysis time by 18 %.</li>
+    </ul>
+    <h3>Business Analytics &amp; Consulting Specialist – OBU Aware Business (Aug 2022 – Mar 2024)</h3>
+    <ul>
+      <li>Built interactive sales and revenue models for PNG clients and media networks using Power BI and Excel.</li>
+      <li>Collaborated with stakeholders to design actionable dashboards that improved forecasting accuracy and pricing strategies.</li>
+    </ul>
+    <h3>Business Analyst – Wipro (Jan 2022 – Aug 2022)</h3>
+    <ul>
+      <li>Led redesign of legacy Yellow Pages, improving usability by 25 % and mentoring junior analysts.</li>
+    </ul>
+    <h3>Business Analyst – Tesco (Oct 2019 – Dec 2021)</h3>
+    <ul>
+      <li>Developed Staff Clubcard programme and a suite of insights dashboards supporting 450 k employees.</li>
+      <li>Modernised multiple operational KPIs across finance, procurement and HR functions.</li>
+    </ul>
+    <h3>Business Analyst – Sigmoid Analytics (Aug 2017 – Oct 2018)</h3>
+    <ul>
+      <li>Delivered data engineering projects with Hadoop, Hive and Spark, enhancing ETL performance by 70 %.</li>
+      <li>Received an Above &amp; Beyond award for accelerating map‑reduce jobs and championing optimisation strategies.</li>
+    </ul>
+  </section>
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Consultancy‑Oriented Projects</h2>
+    <div class="projects-grid">
+      <!-- Each project card links to its case study section below -->
+      <div class="project">
+        <img src="9d93f402-3c59-4a70-8d24-d7dfc58cd1fb.png" alt="Cloud analytics illustration">
+        <h4>GFS &amp; SSC Phase 2 Migration</h4>
+        <p>Migrated finance dashboards into a scalable cloud environment, integrating SAP Turbo, High Radius and SharePoint data.</p>
+        <p><a href="#case-gfs">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="9d93f402-3c59-4a70-8d24-d7dfc58cd1fb.png" alt="Automation analytics illustration">
+        <h4>OTC Business KPI Automation</h4>
+        <p>Automated Order‑to‑Cash reporting using Power BI and custom ETL workflows to enable real‑time dashboards.</p>
+        <p><a href="#case-otc">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="9d93f402-3c59-4a70-8d24-d7dfc58cd1fb.png" alt="Compliance analytics illustration">
+        <h4>MDMG Controls – Sensitive Field Log Reporting</h4>
+        <p>Developed compliance dashboards highlighting sensitive field changes for auditors.</p>
+        <p><a href="#case-mdmg">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="1de292cb-ba91-464f-822e-7da4c669276b.png" alt="Staff Clubcard illustration">
+        <h4>Staff Clubcard Design</h4>
+        <p>Analysed staff data to design a loyalty programme and rollout strategy for 450 k employees.</p>
+        <p><a href="#case-staffclub">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="1de292cb-ba91-464f-822e-7da4c669276b.png" alt="Insights platform illustration">
+        <h4>Customer &amp; Colleague Insights Platform</h4>
+        <p>Designed Tableau dashboards tracking customer behaviour, sales performance and colleague churn.</p>
+        <p><a href="#case-insights">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="3d788a76-8519-440e-ad7f-f70531d2107b.png" alt="Web redesign illustration">
+        <h4>Yellow Pages Redesign</h4>
+        <p>Modernised a legacy directory site with improved navigation and enquiry features.</p>
+        <p><a href="#case-yellowpages">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="3d788a76-8519-440e-ad7f-f70531d2107b.png" alt="Retail analytics illustration">
+        <h4>PNG Sales Analytics</h4>
+        <p>Built an interactive sales dashboard for an FMCG client to improve forecasting and promotional targeting.</p>
+        <p><a href="#case-pngsales">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="3d788a76-8519-440e-ad7f-f70531d2107b.png" alt="Media revenue model illustration">
+        <h4>Radio Mirchi Revenue Model</h4>
+        <p>Developed a revenue forecasting model and advertising pricing strategy for a radio network.</p>
+        <p><a href="#case-radio">Read case study →</a></p>
+      </div>
+      <div class="project">
+        <img src="3d788a76-8519-440e-ad7f-f70531d2107b.png" alt="Image analytics illustration">
+        <h4>Image Analytics Quality Assurance</h4>
+        <p>Implemented quality dashboards reducing rework and speeding up image analytics processes.</p>
+        <p><a href="#case-image">Read case study →</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- Case Studies Section: replicate content from individual case pages -->
+  <section id="case-gfs" class="case-study">
+    <h3>GFS &amp; SSC Phase 2 Migration</h3>
+    <p><strong>Background &amp; Objective:</strong> The finance department needed to migrate Record‑to‑Report and Procure‑to‑Pay dashboards into a unified cloud environment. Legacy reports were scattered across systems and caused delays in consolidating results.</p>
+    <p><strong>Strategy &amp; Approach:</strong> I led a cross‑functional team to analyse existing metrics, map data flows and design a scalable architecture. The migration strategy integrated SAP Turbo, High Radius and SharePoint data using Azure Data Factory and SQL.</p>
+    <p><strong>Implementation:</strong> We built ETL pipelines, automated quality checks and delivered a suite of Power BI dashboards. Standardised data models reduced duplicate calculations and improved performance.</p>
+    <p><strong>Results &amp; Impact:</strong> The project reduced reporting turnaround time by <strong>30 %</strong> and cut costs by <strong>17 %</strong>. Finance teams gained real‑time visibility into KPIs and could perform self‑service analysis.</p>
+  </section>
+  <section id="case-otc" class="case-study">
+    <h3>OTC Business KPI Automation</h3>
+    <p><strong>Background &amp; Objective:</strong> Order‑to‑Cash reporting at Tesco was manual and inconsistent. Business leaders lacked timely insights to monitor performance.</p>
+    <p><strong>Strategy &amp; Approach:</strong> Working closely with process owners, I defined a KPI framework covering cycle times, backlogs and service levels. Data integration used SSIS packages and stored procedures.</p>
+    <p><strong>Implementation:</strong> Dashboards built in Power BI offered drill‑downs by region, product and customer. ETL workflows refreshed automatically and notifications alerted stakeholders to anomalies.</p>
+    <p><strong>Results &amp; Impact:</strong> Reporting effort dropped by more than <strong>20 hours per week</strong>. Leaders could monitor operations in real time and drive process improvements.</p>
+  </section>
+  <section id="case-mdmg" class="case-study">
+    <h3>MDMG Controls – Sensitive Field Log Reporting</h3>
+    <p><strong>Background &amp; Objective:</strong> Auditors needed transparency into changes made to sensitive fields in master data systems. Existing logs were hard to interpret and lacked context.</p>
+    <p><strong>Strategy &amp; Approach:</strong> I collaborated with compliance teams to identify high‑risk fields and develop a logging taxonomy. The solution focused on capturing user actions, time stamps and before/after values.</p>
+    <p><strong>Implementation:</strong> Using Power BI and database triggers, we generated dashboards summarising changes and highlighting outliers. Automated alerts flagged unusual activity for review.</p>
+    <p><strong>Results &amp; Impact:</strong> Auditors gained at‑a‑glance access violation reports, reducing audit preparation time and strengthening controls.</p>
+  </section>
+  <section id="case-staffclub" class="case-study">
+    <h3>Staff Clubcard Design</h3>
+    <p><strong>Background &amp; Objective:</strong> Tesco wanted to launch a loyalty programme for its 450 k employees to boost engagement and drive incremental sales.</p>
+    <p><strong>Strategy &amp; Approach:</strong> I analysed employee purchase patterns and conducted surveys to understand reward preferences. The design emphasised simplicity, tiered benefits and integration with existing systems.</p>
+    <p><strong>Implementation:</strong> We developed a KPI framework to track uptake and retention, created promotional campaigns and trained store teams on programme mechanics.</p>
+    <p><strong>Results &amp; Impact:</strong> The programme improved staff engagement metrics and generated new revenue streams by encouraging employees to shop at Tesco.</p>
+  </section>
+  <section id="case-insights" class="case-study">
+    <h3>Customer &amp; Colleague Insights Platform</h3>
+    <p><strong>Background &amp; Objective:</strong> Decision‑makers needed a unified view of customer behaviour, sales performance and colleague retention across Tesco stores.</p>
+    <p><strong>Strategy &amp; Approach:</strong> I designed a suite of Tableau dashboards that brought together POS, HR and survey data. Each dashboard answered specific business questions and allowed stakeholders to drill down by store, product or demographic.</p>
+    <p><strong>Implementation:</strong> The platform leveraged incremental extracts and data blending. User training ensured adoption and feedback sessions guided iterative enhancements.</p>
+    <p><strong>Results &amp; Impact:</strong> Operational efficiency improved by <strong>20 %</strong> as managers used insights to optimise staffing, merchandising and promotions.</p>
+  </section>
+  <section id="case-yellowpages" class="case-study">
+    <h3>Yellow Pages Redesign</h3>
+    <p><strong>Background &amp; Objective:</strong> A legacy directory faced declining usage due to an outdated interface. The goal was to modernise the site and improve customer engagement.</p>
+    <p><strong>Strategy &amp; Approach:</strong> We conducted user research, created personas and mapped user journeys. The redesign prioritised simple navigation, responsive design and enhanced search.</p>
+    <p><strong>Implementation:</strong> Figma prototypes were validated through workshops. The final build included streamlined categories, an improved search algorithm and a modern look and feel. I mentored interns on documentation and testing.</p>
+    <p><strong>Results &amp; Impact:</strong> The new site delivered a <strong>25 % improvement in usability ratings</strong> and increased enquiry leads for advertisers.</p>
+  </section>
+  <section id="case-pngsales" class="case-study">
+    <h3>PNG Sales Analytics</h3>
+    <p><strong>Background &amp; Objective:</strong> An FMCG client lacked a cohesive view of sales across regions and product categories. Decision‑makers needed a single source of truth.</p>
+    <p><strong>Strategy &amp; Approach:</strong> We defined key measures through stakeholder workshops and integrated POS, distributor and inventory data. The design emphasised ease of use.</p>
+    <p><strong>Implementation:</strong> Using SQL and Power BI, we built a dashboard with drill‑downs by product, region and channel, incorporating forecasting functions.</p>
+    <p><strong>Results &amp; Impact:</strong> The platform improved data accuracy and empowered marketing teams to plan promotions more effectively, improving sales and forecasting.</p>
+  </section>
+  <section id="case-radio" class="case-study">
+    <h3>Radio Mirchi Revenue Model</h3>
+    <p><strong>Background &amp; Objective:</strong> A media network needed a revenue forecasting model that integrated audience data with advertising inventory.</p>
+    <p><strong>Strategy &amp; Approach:</strong> We gathered demographic and listenership data, identified revenue drivers and developed assumptions for different scenarios.</p>
+    <p><strong>Implementation:</strong> The model was built in a spreadsheet with dashboard views and adjustable parameters for pricing, inventory utilisation and discount rates.</p>
+    <p><strong>Results &amp; Impact:</strong> Sales teams could develop pricing packages aligned with reach and inventory. Management explored scenarios confidently, improving negotiation and forecasting.</p>
+  </section>
+  <section id="case-image" class="case-study">
+    <h3>Image Analytics Quality Assurance</h3>
+    <p><strong>Background &amp; Objective:</strong> Nvidia’s image analytics projects required a structured quality framework to reduce rework and improve analysis speed.</p>
+    <p><strong>Strategy &amp; Approach:</strong> We defined quality metrics, analysed error sources and automated repeatable checks. Training for junior analysts was incorporated.</p>
+    <p><strong>Implementation:</strong> Standardised documentation, automated scripts and dashboards tracked error rates and processing times. I led a team of 50 analysts to adopt the framework.</p>
+    <p><strong>Results &amp; Impact:</strong> The initiative reduced rework by <strong>15 %</strong> and decreased analysis time by <strong>18 %</strong>, strengthening confidence in outputs.</p>
+  </section>
+  <footer>
+    &copy; 2025 Snehal Pattewar. All rights reserved.
+  </footer>
+</body>
+</html>
